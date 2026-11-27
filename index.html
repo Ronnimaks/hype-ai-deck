@@ -1,0 +1,2105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <!--
+  =====================================================================
+  ПРЕЗЕНТАЦИЯ УСЛУГ АГЕНТСТВА THE HYPE UNIVERSE (СТИЛЬ: BLUEPRINT)
+  =====================================================================
+  Что делает: живая интерактивная веб-презентация по GEO-продвижению,
+              сайтам, цифровым сотрудникам 24/7, контент-заводу,
+              автономной лидогенерации и собственным ИИ-системам.
+  Как открыть: просто дважды кликнуть по index.html в проводнике
+               или выложить папку на Vercel / GitHub Pages.
+  Где менять цены: ищите в файле пометку "ЦЕНЫ" или сумму "₽" -
+                   каждый слайд подписан крупным комментарием.
+  Как сохранить в PDF: кнопка "PDF / Печать" в правом верхнем углу
+                       -> выбрать "Альбомная" ориентация и "Фон".
+  =====================================================================
+  -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>THE HYPE UNIVERSE - ИИ-системы, GEO и сайты для бизнеса</title>
+  <meta name="description" content="GEO-продвижение в нейросетях, сайты под ключ, цифровые сотрудники 24/7, автономный контент-завод, лидогенерация и собственные ИИ-системы.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <style>
+    /* =================================================================
+       1. ЦВЕТА И ПЕРЕМЕННЫЕ СТИЛЯ "ЦИФРОВОЙ ЧЕРТЕЖ (BLUEPRINT)"
+       ================================================================= */
+    :root {
+      --paper: #F1F3F5;
+      --surface: #FFFFFF;
+      --surface-alt: #F7F9FB;
+      --grid-sm: #E2E6EC;
+      --grid-lg: #CFD6DF;
+      --ink: #0D0E10;
+      --ink-soft: #3D434D;
+      --muted: #6C7480;
+      --lime: #C8FF00;
+      --lime-hover: #B8ED00;
+      --lime-soft: rgba(200, 255, 0, 0.35);
+      --border: 2px solid var(--ink);
+      --border-thin: 1px solid #C5CCD6;
+      --shadow-hard: 6px 6px 0 var(--ink);
+      --shadow-sm: 4px 4px 0 var(--ink);
+      --font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.5;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Миллиметровая чертёжная сетка */
+    .bp-grid-bg {
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, var(--grid-lg) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-lg) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid-sm) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-sm) 1px, transparent 1px);
+      background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+      background-position: -1px -1px;
+    }
+
+    /* =================================================================
+       2. КАРКАС ПРЕЗЕНТАЦИИ И НАВИГАЦИЯ (HUD)
+       ================================================================= */
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: var(--ink);
+      z-index: 60;
+    }
+    .progress-fill {
+      display: block;
+      height: 100%;
+      width: 9%;
+      background: var(--lime);
+      transition: width 0.45s var(--ease);
+    }
+
+    .topbar {
+      position: fixed;
+      top: 14px;
+      left: 20px;
+      right: 20px;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      pointer-events: none;
+    }
+    .topbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      background: var(--surface);
+      border: var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--lime);
+      border: 1.5px solid var(--ink);
+      display: inline-block;
+    }
+
+    .hud-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      border: var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.15s var(--ease), background 0.15s var(--ease);
+    }
+    .hud-btn:hover {
+      background: var(--lime);
+      transform: translate(-1px, -1px);
+    }
+    .hud-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    /* Меню быстрого перехода по слайдам */
+    .toc-drawer {
+      position: fixed;
+      top: 60px;
+      right: 20px;
+      width: min(360px, calc(100vw - 40px));
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow-hard);
+      z-index: 55;
+      padding: 14px;
+      display: none;
+    }
+    .toc-drawer.open { display: block; }
+    .toc-head {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding-bottom: 10px;
+      margin-bottom: 8px;
+      border-bottom: 1.5px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 4px;
+      max-height: 68vh;
+      overflow-y: auto;
+    }
+    .toc-list button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1.5px solid transparent;
+      padding: 7px 10px;
+      font-family: var(--font);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+    }
+    .toc-list button span.num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .toc-list button:hover,
+    .toc-list button.active {
+      background: var(--lime);
+      border-color: var(--ink);
+    }
+    .toc-list button.active span.num { color: var(--ink); }
+
+    /* Нижняя панель навигации */
+    .bottom-hud {
+      position: fixed;
+      bottom: 16px;
+      left: 20px;
+      right: 20px;
+      z-index: 45;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .slide-counter {
+      pointer-events: auto;
+      background: var(--ink);
+      color: var(--lime);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      letter-spacing: 0.06em;
+    }
+    .nav-arrows {
+      pointer-events: auto;
+      display: flex;
+      gap: 8px;
+    }
+    .arrow-btn {
+      width: 40px;
+      height: 40px;
+      background: var(--surface);
+      color: var(--ink);
+      border: var(--border);
+      box-shadow: 3px 3px 0 var(--ink);
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .arrow-btn:hover { background: var(--lime); transform: translate(-1px, -1px); }
+
+    /* Правый рельс навигации */
+    .rail {
+      position: fixed;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: grid;
+      gap: 7px;
+    }
+    .rail a {
+      width: 10px;
+      height: 10px;
+      border: 1.5px solid var(--ink);
+      background: var(--surface);
+      display: block;
+      transition: transform 0.2s var(--ease), background 0.2s;
+    }
+    .rail a.on {
+      background: var(--lime);
+      transform: scale(1.35);
+    }
+
+    /* =================================================================
+       3. СЛАЙДЫ И ЧЕРТЕЖНЫЙ ЛИСТ (SHEET)
+       ================================================================= */
+    .deck {
+      height: 100%;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      position: relative;
+    }
+
+    .slide {
+      min-height: 100%;
+      scroll-snap-align: start;
+      display: grid;
+      place-items: center;
+      padding: 66px 52px 66px 28px;
+      position: relative;
+    }
+
+    /* Основной чертёжный лист слайда */
+    .sheet {
+      width: 100%;
+      max-width: 1180px;
+      background-color: var(--surface);
+      background-image:
+        linear-gradient(to right, rgba(207, 214, 223, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(207, 214, 223, 0.45) 1px, transparent 1px);
+      background-size: 24px 24px;
+      border: var(--border);
+      box-shadow: var(--shadow-hard);
+      position: relative;
+      padding: 36px 42px 32px;
+      display: grid;
+      gap: 22px;
+    }
+
+    /* Перекрестия-реперы (+) как на инженерных чертежах */
+    .cross-mark {
+      position: absolute;
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--ink);
+      user-select: none;
+      pointer-events: none;
+    }
+    .cm-tl { top: 8px; left: 10px; }
+    .cm-tr { top: 8px; right: 10px; }
+    .cm-bl { bottom: 8px; left: 10px; }
+    .cm-br { bottom: 8px; right: 10px; }
+    .cm-tc { top: 8px; left: 50%; transform: translateX(-50%); }
+    .cm-bc { bottom: 8px; left: 50%; transform: translateX(-50%); }
+
+    /* Шапка и подвал внутри чертёжного листа */
+    .sheet-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--ink);
+    }
+    .sheet-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      padding-top: 12px;
+      border-top: 1.5px dashed #B5BECB;
+    }
+
+    /* =================================================================
+       4. ТИПОГРАФИКА, МАРКЕРЫ И КОМПОНЕНТЫ
+       ================================================================= */
+    h1, h2, h3 {
+      margin: 0;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    h1 {
+      font-size: clamp(36px, 5.2vw, 68px);
+      line-height: 1.02;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    h2 {
+      font-size: clamp(26px, 3.2vw, 42px);
+      line-height: 1.08;
+      font-weight: 800;
+    }
+    h3 {
+      font-size: 18px;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+    p { margin: 0; }
+    .lead {
+      font-size: clamp(16px, 1.55vw, 19px);
+      color: var(--ink-soft);
+      max-width: 720px;
+      line-height: 1.48;
+    }
+
+    /* Кислотно-лаймовый маркерный мазок (фирменная фишка стиля №5) */
+    .hl {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+      padding: 0 6px;
+    }
+    .hl::before {
+      content: "";
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      bottom: 2px;
+      height: 56%;
+      background: var(--lime);
+      z-index: -1;
+      transform: rotate(-0.8deg);
+    }
+    .hl-full::before {
+      height: 86%;
+      bottom: 4%;
+    }
+
+    /* Инженерные бейджи */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border: var(--border);
+      background: var(--surface);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .badge.lime { background: var(--lime); }
+    .badge.dark { background: var(--ink); color: var(--lime); }
+
+    .price-tag {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 700;
+      padding: 6px 14px;
+      background: var(--lime);
+      border: var(--border);
+      box-shadow: 3px 3px 0 var(--ink);
+      white-space: nowrap;
+    }
+    .price-tag small {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    /* Кнопки действия */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      font-family: var(--mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--lime);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease), background 0.15s;
+    }
+    .btn:hover {
+      background: var(--lime-hover);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .btn.secondary {
+      background: var(--surface);
+    }
+    .btn.secondary:hover {
+      background: var(--ink);
+      color: var(--lime);
+    }
+
+    /* Карточки внутри чертежа */
+    .box {
+      background: var(--surface);
+      border: var(--border);
+      padding: 18px 20px;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+      position: relative;
+    }
+    .box.shadow { box-shadow: var(--shadow-sm); }
+    .box.lime-bg { background: var(--lime); }
+    .box.dark-bg { background: var(--ink); color: var(--surface); }
+    .box.dark-bg h3, .box.dark-bg .muted { color: var(--surface); }
+    .box.dark-bg .muted { opacity: 0.78; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-12 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start; }
+
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+    }
+    .check-list li {
+      display: grid;
+      grid-template-columns: 20px 1fr;
+      gap: 8px;
+      align-items: start;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+    .check-list li::before {
+      content: "→";
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .check-list strong { color: var(--ink); }
+
+    /* Появление элементов при активации слайда */
+    .slide .anim { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .slide.go .anim {
+        animation: bpIn 0.55s var(--ease) both;
+        animation-delay: calc(var(--d, 0) * 70ms);
+      }
+      @keyframes bpIn {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: none; }
+      }
+    }
+
+    /* =================================================================
+       5. УНИКАЛЬНЫЕ БЛОКИ СЛАЙДОВ
+       ================================================================= */
+
+    /* Обложка - изометрический чертёжный куб */
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: center;
+      padding: 10px 0;
+    }
+    .hero-cube {
+      width: 100%;
+      max-width: 340px;
+      justify-self: center;
+    }
+    .hero-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .mini-kpi {
+      background: var(--surface);
+      border: var(--border);
+      padding: 12px 14px;
+    }
+    .mini-kpi b {
+      display: block;
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .mini-kpi span {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+
+    /* Слайд 3: Интерактивная схема экосистемы + 6 кликабельных карточек */
+    .arch-flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 14px 16px;
+      background: var(--surface-alt);
+      border: var(--border);
+    }
+    .arch-node {
+      border: var(--border);
+      background: var(--surface);
+      padding: 10px 12px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .arch-node.center {
+      background: var(--lime);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .arch-arrow {
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .module-card {
+      text-align: left;
+      background: var(--surface);
+      border: var(--border);
+      padding: 16px;
+      cursor: pointer;
+      display: grid;
+      gap: 8px;
+      align-content: space-between;
+      transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease), background 0.15s;
+      font-family: var(--font);
+      color: var(--ink);
+    }
+    .module-card:hover {
+      background: var(--lime);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .module-card.flagship {
+      box-shadow: var(--shadow-sm);
+      background: linear-gradient(180deg, rgba(200,255,0,0.22) 0%, #FFFFFF 45%);
+    }
+    .module-card.flagship:hover { background: var(--lime); }
+    .mc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .mc-price {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      padding-top: 8px;
+      border-top: 1px dashed var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Слайд 4: Кейс Поток - большая цифра + ступенчатый чертёжный график */
+    .big-metric {
+      font-family: var(--mono);
+      font-size: clamp(46px, 6.2vw, 76px);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+    }
+    .step-chart-box {
+      background: var(--surface);
+      border: var(--border);
+      padding: 16px 18px;
+      display: grid;
+      gap: 10px;
+    }
+    .chart-readout {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .step-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .step-bar {
+      cursor: pointer;
+      transition: fill 0.15s;
+    }
+    .step-bar:hover, .step-bar.active { fill: var(--lime); }
+
+    /* Слайд 5: Переключатель табов Лендинг / Многостраничник */
+    .bp-tabs {
+      display: inline-flex;
+      border: var(--border);
+      background: var(--surface);
+      box-shadow: 3px 3px 0 var(--ink);
+      justify-self: start;
+    }
+    .bp-tabs button {
+      border: 0;
+      border-right: var(--border);
+      background: transparent;
+      padding: 9px 16px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .bp-tabs button:last-child { border-right: 0; }
+    .bp-tabs button.active { background: var(--lime); }
+
+    /* Слайд 6: Интерактивный симулятор живого цифрового сотрудника */
+    .chat-sim {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 330px;
+    }
+    .chat-head {
+      background: var(--ink);
+      color: var(--surface);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .chat-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--lime);
+    }
+    .chat-status i {
+      width: 8px;
+      height: 8px;
+      background: var(--lime);
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .chat-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--surface-alt);
+      min-height: 225px;
+    }
+    .msg {
+      max-width: 88%;
+      padding: 10px 13px;
+      border: 1.5px solid var(--ink);
+      font-size: 13.5px;
+      line-height: 1.4;
+      animation: bpIn 0.3s var(--ease);
+    }
+    .msg.client {
+      align-self: flex-end;
+      background: var(--ink);
+      color: var(--surface);
+    }
+    .msg.agent {
+      align-self: flex-start;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .msg.crm-note {
+      align-self: stretch;
+      max-width: 100%;
+      background: var(--lime);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .msg time {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      opacity: 0.65;
+      margin-top: 4px;
+    }
+    .typing-row {
+      align-self: flex-start;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-soft);
+      padding: 6px 10px;
+      border: 1.5px dashed var(--ink);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .typing-dots span {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      background: var(--ink);
+      border-radius: 50%;
+      animation: blinkDot 1s infinite;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes blinkDot { 0%, 80%, 100% { opacity: 0.2; } 40% { opacity: 1; } }
+
+    .chat-foot {
+      padding: 10px 14px;
+      border-top: var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+    }
+
+    /* Слайд 7: Конвейер контент-завода */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .pipe-step {
+      background: var(--surface);
+      border: var(--border);
+      padding: 16px;
+      display: grid;
+      gap: 8px;
+      align-content: start;
+      position: relative;
+    }
+    .pipe-step.active-step {
+      background: var(--lime);
+      box-shadow: var(--shadow-sm);
+    }
+    .pipe-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 6px;
+      background: var(--ink);
+      color: var(--lime);
+      justify-self: start;
+    }
+
+    /* Слайд 10: Тарифные форматы + этапы */
+    .pack-card {
+      background: var(--surface);
+      border: var(--border);
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+      align-content: space-between;
+    }
+    .pack-card.featured {
+      background: var(--lime);
+      box-shadow: var(--shadow-hard);
+    }
+    .pack-price {
+      font-family: var(--mono);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .roadmap-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: var(--border);
+      background: var(--surface);
+    }
+    .rm-item {
+      padding: 12px 14px;
+      border-right: var(--border);
+      font-size: 13px;
+    }
+    .rm-item:last-child { border-right: 0; }
+    .rm-item b {
+      display: block;
+      font-family: var(--mono);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+
+    /* Слайд 11: Контакты */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .contact-card {
+      background: var(--ink);
+      color: var(--surface);
+      border: var(--border);
+      box-shadow: 6px 6px 0 var(--lime);
+      padding: 26px;
+      display: grid;
+      gap: 16px;
+      align-content: space-between;
+    }
+    .contact-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1.5px solid rgba(255,255,255,0.28);
+      color: var(--surface);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 600;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .contact-link:hover {
+      background: var(--lime);
+      color: var(--ink);
+      border-color: var(--lime);
+    }
+
+    /* =================================================================
+       6. АДАПТИВ ПОД НОУТБУКИ, ПЛАНШЕТЫ И ТЕЛЕФОНЫ
+       ================================================================= */
+    @media (max-width: 980px) {
+      .slide { padding: 66px 20px 68px; }
+      .sheet { padding: 26px 22px 24px; }
+      .rail { display: none; }
+      .hero-wrap, .grid-2, .grid-12, .contact-grid { grid-template-columns: 1fr; }
+      .grid-3, .pipeline, .roadmap-strip { grid-template-columns: 1fr 1fr; }
+      .hero-cube { max-width: 220px; }
+      .arch-flow { grid-template-columns: 1fr; text-align: center; }
+      .arch-arrow { transform: rotate(90deg); }
+      .rm-item { border-right: 0; border-bottom: var(--border); }
+      .rm-item:last-child { border-bottom: 0; }
+    }
+
+    @media (max-width: 620px) {
+      .deck { scroll-snap-type: y proximity; }
+      .topbar { left: 10px; right: 10px; top: 10px; }
+      .brand-pill span.hide-xs { display: none; }
+      .slide { padding: 58px 10px 64px; }
+      .sheet { padding: 20px 16px 18px; box-shadow: 4px 4px 0 var(--ink); }
+      .grid-3, .pipeline, .roadmap-strip, .hero-kpi-strip { grid-template-columns: 1fr; }
+      .sheet-meta, .sheet-foot { flex-wrap: wrap; font-size: 11px; }
+      .price-tag { font-size: 17px; }
+      .cm-tc, .cm-bc { display: none; }
+    }
+
+    /* =================================================================
+       7. ПЕЧАТЬ И СОХРАНЕНИЕ В PDF (КАЖДЫЙ СЛАЙД - ОТДЕЛЬНЫЙ ЛИСТ A4)
+       ================================================================= */
+    @media print {
+      @page { size: A4 landscape; margin: 8mm; }
+      html, body {
+        height: auto !important;
+        overflow: visible !important;
+        background: var(--paper) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .progress-track, .topbar, .bottom-hud, .rail, .toc-drawer, .no-print {
+        display: none !important;
+      }
+      .deck {
+        height: auto !important;
+        overflow: visible !important;
+        scroll-snap-type: none !important;
+      }
+      .slide {
+        min-height: auto !important;
+        padding: 4mm 0 !important;
+        page-break-after: always;
+        break-after: page;
+        display: block !important;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+      .sheet {
+        box-shadow: none !important;
+        max-width: 100% !important;
+        padding: 18px 22px !important;
+      }
+    }
+  </style>
+</head>
+<body class="bp-grid-bg">
+
+  <!-- Верхний прогресс-бар -->
+  <div class="progress-track" aria-hidden="true"><i class="progress-fill" id="progressFill"></i></div>
+
+  <!-- Верхняя панель управления -->
+  <header class="topbar">
+    <div class="topbar-group">
+      <div class="brand-pill">
+        <i class="brand-dot"></i>
+        <span>THE HYPE UNIVERSE</span>
+        <span class="hide-xs">// SYS 2026</span>
+      </div>
+    </div>
+    <div class="topbar-group">
+      <button class="hud-btn" id="tocToggle" type="button">Содержание ▾</button>
+      <button class="hud-btn" id="printBtn" type="button">PDF / Печать</button>
+    </div>
+  </header>
+
+  <!-- Выпадающее оглавление -->
+  <aside class="toc-drawer" id="tocDrawer" aria-label="Навигация по слайдам">
+    <div class="toc-head">
+      <span>КАРТА ПРЕЗЕНТАЦИИ</span>
+      <span>11 СЛАЙДОВ</span>
+    </div>
+    <ul class="toc-list" id="tocList"></ul>
+  </aside>
+
+  <!-- Правый вертикальный рельс -->
+  <nav class="rail" id="rail" aria-label="Слайды"></nav>
+
+  <!-- Нижняя панель переключения -->
+  <div class="bottom-hud">
+    <div class="slide-counter" id="slideCounter">FIG. 01 / 11</div>
+    <div class="nav-arrows">
+      <button class="arrow-btn" id="prevBtn" type="button" aria-label="Предыдущий слайд">↑</button>
+      <button class="arrow-btn" id="nextBtn" type="button" aria-label="Следующий слайд">↓</button>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       СЛАЙДЫ ПРЕЗЕНТАЦИИ
+       ================================================================= -->
+  <main class="deck" id="deck">
+
+    <!-- ==================== СЛАЙД 1: ОБЛОЖКА ==================== -->
+    <section class="slide" id="s1" data-title="Обложка - ИИ-системы для бизнеса">
+      <div class="sheet">
+        <span class="cross-mark cm-tl">+</span>
+        <span class="cross-mark cm-tc">+</span>
+        <span class="cross-mark cm-tr">+</span>
+        <span class="cross-mark cm-bl">+</span>
+        <span class="cross-mark cm-bc">+</span>
+        <span class="cross-mark cm-br">+</span>
+
+        <div class="sheet-meta anim" style="--d:0">
+          <span>FIG. 01 // BLUEPRINT</span>
+          <span>КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ</span>
+          <span>SYS // 2026</span>
+        </div>
+
+        <div class="hero-wrap">
+          <div style="display:grid; gap:18px;">
+            <div class="anim" style="--d:1; display:flex; flex-wrap:wrap; gap:8px;">
+              <span class="badge lime">GEO В НЕЙРОСЕТЯХ</span>
+              <span class="badge">САЙТЫ ПОД КЛЮЧ</span>
+              <span class="badge">АГЕНТЫ 24/7</span>
+            </div>
+
+            <h1 class="anim" style="--d:2">
+              <span class="hl">ИИ-СИСТЕМЫ</span><br>ДЛЯ РОСТА БИЗНЕСА
+            </h1>
+
+            <p class="lead anim" style="--d:3">
+              Собираем рабочую цифровую инфраструктуру под ключ: выводим компании в рекомендации Алисы и ChatGPT, делаем быстрые сайты, ставим цифровых сотрудников 24/7, запускаем контент-заводы и автономную лидогенерацию.
+            </p>
+
+            <div class="anim" style="--d:4; display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+              <button class="btn" type="button" onclick="goSlide(2)">Смотреть все 6 направлений ↓</button>
+              <button class="btn secondary" type="button" onclick="goSlide(3)">Кейс GEO: 3 600 пользователей</button>
+            </div>
+          </div>
+
+          <!-- Изометрический чертёжный куб (отсылка к референсу Blueprint) -->
+          <div class="hero-cube anim" style="--d:3" aria-hidden="true">
+            <svg viewBox="0 0 320 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Оси чертежа -->
+              <line x1="160" y1="10" x2="160" y2="290" stroke="#9AA3B0" stroke-width="1" stroke-dasharray="4 4"/>
+              <line x1="20" y1="150" x2="300" y2="150" stroke="#9AA3B0" stroke-width="1" stroke-dasharray="4 4"/>
+              <!-- Внешний каркасный куб -->
+              <polygon points="160,28 268,90 268,210 160,272 52,210 52,90" stroke="#0D0E10" stroke-width="2" fill="#FFFFFF" fill-opacity="0.7"/>
+              <line x1="160" y1="28" x2="160" y2="150" stroke="#0D0E10" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <line x1="52" y1="210" x2="160" y2="150" stroke="#0D0E10" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <line x1="268" y1="210" x2="160" y2="150" stroke="#0D0E10" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <!-- Передние грани -->
+              <line x1="52" y1="90" x2="160" y2="152" stroke="#0D0E10" stroke-width="2"/>
+              <line x1="268" y1="90" x2="160" y2="152" stroke="#0D0E10" stroke-width="2"/>
+              <line x1="160" y1="152" x2="160" y2="272" stroke="#0D0E10" stroke-width="2"/>
+              <!-- Внутренний лаймовый модуль (ядро ИИ) -->
+              <polygon points="160,92 214,123 214,185 160,216 106,185 106,123" fill="#C8FF00" stroke="#0D0E10" stroke-width="2"/>
+              <line x1="106" y1="123" x2="160" y2="154" stroke="#0D0E10" stroke-width="1.5"/>
+              <line x1="214" y1="123" x2="160" y2="154" stroke="#0D0E10" stroke-width="1.5"/>
+              <line x1="160" y1="154" x2="160" y2="216" stroke="#0D0E10" stroke-width="1.5"/>
+              <!-- Узлы -->
+              <rect x="155" y="23" width="10" height="10" fill="#0D0E10"/>
+              <rect x="263" y="85" width="10" height="10" fill="#0D0E10"/>
+              <rect x="47" y="85" width="10" height="10" fill="#0D0E10"/>
+              <rect x="155" y="267" width="10" height="10" fill="#C8FF00" stroke="#0D0E10" stroke-width="2"/>
+              <!-- Подпись -->
+              <rect x="115" y="138" width="90" height="28" fill="#0D0E10"/>
+              <text x="160" y="157" text-anchor="middle" fill="#C8FF00" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">AI CORE</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="hero-kpi-strip anim" style="--d:5">
+          <div class="mini-kpi">
+            <b>3 600+</b>
+            <span>живых пользователей в собственном GEO-кейсе без рекламы</span>
+          </div>
+          <div class="mini-kpi">
+            <b>24 / 7</b>
+            <span>работают цифровые сотрудники и автономные конвейеры</span>
+          </div>
+          <div class="mini-kpi">
+            <b>3 - 14 дн.</b>
+            <span>запуск первого рабочего пилота без проектов на полгода</span>
+          </div>
+        </div>
+
+        <div class="sheet-foot">
+          <span>THE HYPE UNIVERSE - ИНФРАСТРУКТУРА РОСТА</span>
+          <span>ЛИСТАЙТЕ ВНИЗ ИЛИ НАЖИМАЙТЕ ↓ / ПРОБЕЛ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== СЛАЙД 2: СДВИГ РЫНКА ==================== -->
+    <section class="slide" id="s2" data-title="Что изменилось на рынке">
+      <div class="sheet">
+        <span class="cross-mark cm-tl">+</span><span class="cross-mark cm-tr">+</span>
+        <span class="cross-mark cm-bl">+</span><span class="cross-mark cm-br">+</span>
+
+        <div class="sheet-meta anim" style="--d:0">
+          <span>FIG. 02 // MARKET SHIFT</span>
+          <span>ПОЧЕМУ СТАРЫЕ КАНАЛЫ ТЕРЯЮТ ЭФФЕКТИВНОСТЬ</span>
+          <span>АНАЛИЗ 2026</span>
+        </div>
+
+        <h2 class="anim" style="--d:1">
+          Клиенты уже ищут иначе - <span class="hl">обычной рекламы не хватает</span>
+        </h2>
+
+        <div class="grid-3 anim" style="--d:2">
+          <div class="box shadow">
+            <span class="badge dark">01 // ПОИСК В НЕЙРОСЕТЯХ</span>
+            <h3>Покупатель спрашивает у Алисы и ChatGPT</h3>
+            <p style="font-size:14.5px; color:var(--ink-soft);">
+              Вместо 10 синих ссылок в поиске человек задаёт один вопрос нейросети и получает 2-3 готовые рекомендации. Если компании нет в этих ответах - для клиента её не существует.
+            </p>
+          </div>
+
+          <div class="box shadow">
+            <span class="badge dark">02 // ПОТЕРЯ ЗАЯВОК</span>
+            <h3>Менеджеры не успевают отвечать 24/7</h3>
+            <p style="font-size:14.5px; color:var(--ink-soft);">
+              Вечер, выходной или высокая загрузка - клиент ждёт ответа 15 минут и уходит к конкуренту. Плюс менеджеры тратят большую часть дня на одни и те же типовые вопросы.
+            </p>
+          </div>
+
+          <div class="box shadow">
+            <span class="badge dark">03 // ДОРОГОЙ КОНТЕНТ</span>
+            <h3>Ставка на ручной труд тормозит рост</h3>
+            <p style="font-size:14.5px; color:var(--ink-soft);">
+              Ставки в рекламе растут, съёмки видео и ведение соцсетей требуют целую команду, а клиентская база «спит» без системной работы и персонализации.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2 anim" style="--d:3">
+          <div class="box" style="background:var(--surface-alt);">
+            <div style="font-family:var(--mono); font-size:12px; font-weight:700; color:var(--muted);">КАК ОБЫЧНО НА РЫНКЕ</div>
+            <p style="font-size:14.5px;">
+              4 разных подрядчика: отдельно студия сайтов, отдельно SEO, отдельно ботодел, отдельно видеопродакшн. Системы не связаны между собой, сроки тянутся месяцами.
+            </p>
+          </div>
+          <div class="box lime-bg shadow">
+            <div style="font-family:var(--mono); font-size:12px; font-weight:700;">КАК ДЕЛАЕМ МЫ</div>
+            <p style="font-size:14.5px; font-weight:600;">
+              Единая связанная система в одних руках: сайт сразу заточен под GEO -> в него встроен цифровой сотрудник -> контент-завод и лидогенерация приводят новый трафик.
+            </p>
+          </div>
+        </div>
+
+        <div class="sheet-foot">
+          <span>БЫСТРЫЙ ПИЛОТ ВМЕСТО ДОЛГИХ РАЗРАБОТОК</span>
+          <span>КОД И ДОСТУПЫ ПЕРЕДАЮТСЯ КЛИЕНТУ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== СЛАЙД 3: КАРТА 6 НАПРАВЛЕНИЙ ==================== -->
+    <section class="slide" id="s3" data-title="Карта всех 6 направлений">
+      <div class="sheet">
+        <span class="cross-mark cm-tl">+</span><span class="cross-mark cm-tr">+</span>
+        <span class="cross-mark cm-bl">+</span><span class="cross-mark cm-br">+</span>
+
+        <div class="sheet-meta anim" style="--d:0">
+          <span>FIG. 03 // ARCHITECTURE</span>
+          <span>КАТАЛОГ РЕШЕНИЙ И ОРИЕНТИРЫ ЦЕН</span>
+          <span>6 МОДУЛЕЙ</span>
+        </div>
+
+        <div class="anim" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; --d:1;">
+          <h2>Вся линейка услуг <span class="hl">на одном экране</span></h2>
+          <span class="badge">Нажмите на модуль для перехода ↓</span>
+        </div>
+
+        <!-- Чертёжная связка системы -->
+        <div class="arch-flow anim" style="--d:2">
+          <div class="arch-node">01 ТРАФИК: GEO + КОНТЕНТ + ПАРСИНГ</div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-node center">02 КОНВЕРСИЯ: САЙТ + АГЕНТЫ 24/7</div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-node">03 СИСТЕМА: CRM + АНАЛИТИКА</div>
+        </div>
+
+        <!-- Матрица 6 продуктов (ЦЕНЫ "ОТ") -->
+        <div class="grid-3 anim" style="--d:3">
+          <button class="module-card flagship" type="button" onclick="goSlide(3)">
+            <div style="display:grid; gap:6px;">
+              <div class="mc-top"><span>01 // ФЛАГМАН</span><span class="badge lime" style="padding:2px 6px; font-size:10px;">КЕЙС 3 600</span></div>
+              <h3>GEO-продвижение</h3>
+              <p style="font-size:13.5px; color:var(--ink-soft);">Вывод компании в рекомендации Алисы, ChatGPT, Perplexity и органический поиск без рекламного бюджета.</p>
+            </div>
+            <div class="mc-price"><span>от 150 000 ₽</span><span>→</span></div>
+          </button>
+
+          <button class="module-card" type="button" onclick="goSlide(4)">
+            <div style="display:grid; gap:6px;">
+              <div class="mc-top"><span>02 // WEB</span><span>3 - 15 ДНЕЙ</span></div>
+              <h3>Сайты под ключ</h3>
+              <p style="font-size:13.5px; color:var(--ink-soft);">Лендинги, многостраничники и каталоги любой сложности - сразу с GEO-основой и высокой скоростью.</p>
+            </div>
+            <div class="mc-price"><span>от 60 000 ₽</span><span>→</span></div>
+          </button>
+
+          <button class="module-card" type="button" onclick="goSlide(5)">
+            <div style="display:grid; gap:6px;">
+              <div class="mc-top"><span>03 // AI AGENTS</span><span>24 / 7</span></div>
+              <h3>Цифровые сотрудники</h3>
+              <p style="font-size:13.5px; color:var(--ink-soft);">Администраторы на сайт и в мессенджеры: общаются как живой человек, квалифицируют и передают в CRM.</p>
+            </div>
+            <div class="mc-price"><span>от 80 000 ₽</span><span>→</span></div>
+          </button>
+
+          <button class="module-card" type="button" onclick="goSlide(6)">
+            <div style="display:grid; gap:6px;">
+              <div class="mc-top"><span>04 // VIDEO AI</span><span>АВТОПОСТИНГ</span></div>
+              <h3>Контент-завод</h3>
+              <p style="font-size:13.5px; color:var(--ink-soft);">Цифровой аватар, генерация сценариев и видео по идее или конкурентам + агент кросспостинга во все соцсети.</p>
+            </div>
+            <div class="mc-price"><span>от 90 000 ₽</span><span>→</span></div>
+          </button>
+
+          <button class="module-card" type="button" onclick="goSlide(7)">
+            <div style="display:grid; gap:6px;">
+              <div class="mc-top"><span>05 // OUTBOUND</span><span>АВТОНОМНО</span></div>
+              <h3>Лидогенерация и парсеры</h3>
+              <p style="font-size:13.5px; color:var(--ink-soft);">Собственные парсеры клиентов и конкурентов, умная автономная рассылка цифровыми сотрудниками по базе.</p>
+            </div>
+            <div class="mc-price"><span>от 80 000 ₽</span><span>→</span></div>
+          </button>
+
+          <button class="module-card" type="button" onclick="goSlide(8)">
+            <div style="display:grid; gap:6px;">
+              <div class="mc-top"><span>06 // SOFTWARE</span><span>ПОД ЗАДАЧУ</span></div>
+              <h3>Своя CRM и автоматизация</h3>
+              <p style="font-size:13.5px; color:var(--ink-soft);">Собственная CRM без вечных лицензий, Telegram-пульты управления, связки сервисов и снятие рутины.</p>
+            </div>
+            <div class="mc-price"><span>от 150 000 ₽</span><span>→</span></div>
+          </button>
+        </div>
+
+        <div class="sheet-foot">
+          <span>МОЖНО ЗАПУСТИТЬ КАК ОДИН МОДУЛЬ, ТАК И СВЯЗКУ ПОД КЛЮЧ</span>
+          <span>ФИНАЛЬНАЯ СМЕТА - ПОСЛЕ БЕСПЛАТНОГО АУДИТА</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== СЛАЙД 4: ФЛАГМАН GEO + КЕЙС ПОТОК ==================== -->
+    <section class="slide" id="s4" data-title="01. GEO-продвижение и кейс Потока">
+      <div class="sheet">
+        <span class="cross-mark cm-tl">+</span><span class="cross-mark cm-tr">+</span>
+        <span class="cross-mark cm-bl">+</span><span class="cross-mark cm-br">+</span>
+
+        <div class="sheet-meta anim" style="--d:0">
+          <span>FIG. 04 // MODULE 01 - FLAGSHIP</span>
+          <span>GEO-ПРОДВИЖЕНИЕ В НЕЙРОСЕТЯХ</span>
+          <span>ДОКАЗАНО НА СВОЁМ ПРОДУКТЕ</span>
+        </div>
+
+        <div class="anim" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; --d:1;">
+          <h2>GEO-продвижение: <span class="hl">чтобы вас советовал ИИ</span></h2>
+          <!-- ЦЕНА GEO -->
+          <div class="price-tag"><small>от</small> 150 000 ₽</div>
+        </div>
+
+        <div class="grid-12 anim" style="--d:2">
+          <!-- Левая часть: кейс Потока с интерактивным ступенчатым графиком -->
+          <div class="step-chart-box">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+              <div>
+                <div style="font-family:var(--mono); font-size:11.5px; color:var(--muted); font-weight:700;">ЖИВОЙ КЕЙС: ПРИЛОЖЕНИЕ И БОТ «ПОТОК»</div>
+                <div class="big-metric"><span class="hl hl-full">3 600</span></div>
+                <div style="font-size:14px; font-weight:600; margin-top:4px;">пользователей в боте с нуля при 0 ₽ на рекламу</div>
+              </div>
+              <span class="badge dark">№1 В АЛИСЕ И CHATGPT</span>
+            </div>
+
+            <div class="chart-readout" id="potokReadout">
+              <span>ТОЧКА: ТЕКУЩИЙ РЕЗУЛЬТАТ</span>
+              <span>3 600 ПОЛЬЗОВАТЕЛЕЙ</span>
+            </div>
+
+            <!-- Ступенчатый чертёжный график (интерактивный) -->
+            <svg class="step-svg" viewBox="0 0 520 150" role="img" aria-label="Рост пользователей бота Поток от 3 до 3600">
+              <line x1="36" y1="20" x2="505" y2="20" stroke="#D5DBE2" stroke-dasharray="3 3"/>
+              <line x1="36" y1="65" x2="505" y2="65" stroke="#D5DBE2" stroke-dasharray="3 3"/>
+              <line x1="36" y1="110" x2="505" y2="110" stroke="#0D0E10" stroke-width="2"/>
+              <line x1="36" y1="12" x2="36" y2="110" stroke="#0D0E10" stroke-width="2"/>
+
+              <text x="30" y="24" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#6C7480">3.6k</text>
+              <text x="30" y="69" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#6C7480">1.8k</text>
+              <text x="30" y="113" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#6C7480">0</text>
+
+              <!-- Столбцы (кликабельные / по наведению) -->
+              <rect class="step-bar" data-label="Старт (24 сен)" data-val="3 пользователя" x="58" y="104" width="66" height="6" fill="#FFFFFF" stroke="#0D0E10" stroke-width="2"/>
+              <rect class="step-bar" data-label="Конец сентября" data-val="40 пользователей" x="148" y="98" width="66" height="12" fill="#FFFFFF" stroke="#0D0E10" stroke-width="2"/>
+              <rect class="step-bar" data-label="Конец октября" data-val="1 075 пользователей" x="238" y="81" width="66" height="29" fill="#FFFFFF" stroke="#0D0E10" stroke-width="2"/>
+              <rect class="step-bar" data-label="Срез 12 ноября" data-val="2 121 пользователь" x="328" y="54" width="66" height="56" fill="#FFFFFF" stroke="#0D0E10" stroke-width="2"/>
+              <rect class="step-bar active" data-label="Текущий результат" data-val="3 600 пользователей" x="418" y="20" width="66" height="90" fill="#C8FF00" stroke="#0D0E10" stroke-width="2"/>
+
+              <!-- Подписи оси X -->
+              <text x="91" y="128" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#0D0E10">СТАРТ</text>
+              <text x="181" y="128" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#0D0E10">СЕН</text>
+              <text x="271" y="128" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#0D0E10">ОКТ</text>
+              <text x="361" y="128" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#0D0E10">12 НОЯ</text>
+              <text x="451" y="128" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#0D0E10">СЕЙЧАС</text>
+            </svg>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <span style="font-size:12.5px; color:var(--muted);">Наведите на столбец графика, чтобы увидеть этап роста</span>
+              <a class="btn secondary" style="padding:8px 14px; font-size:12px;" href="https://potok-case-transcribsi.vercel.app/" target="_blank" rel="noopener">Открыть подробный кейс Потока ↗</a>
+            </div>
+          </div>
+
+          <!-- Правая часть: что делаем и в чём наша уникальность -->
+          <div style="display:grid; gap:14px;">
+            <div class="box shadow">
+              <h3>Что входит в GEO-продвижение</h3>
+              <ul class="check-list">
+                <li><strong>Аудит видимости в ИИ:</strong> проверяем, что сейчас отвечают Алиса, ChatGPT и Perplexity по вашей нише и конкурентам.</li>
+                <li><strong>Страницы-ответы на сайте:</strong> делаем структуру и разметку, которые нейросети берут за первоисточник.</li>
+                <li><strong>Своя сеть площадок:</strong> размещаем ссылки и материалы на <strong>47 сайтах с трафиком</strong> и <strong>270 партнёрских страницах</strong>.</li>
+                <li><strong>Аналитика скрытого ИИ-трафика:</strong> обычная Метрика теряет большую часть переходов из мобильного ChatGPT - наша система их фиксирует.</li>
+              </ul>
+            </div>
+
+            <div class="box dark-bg">
+              <div style="font-family:var(--mono); font-size:11.5px; color:var(--lime);">СРАВНЕНИЕ С РЫНКОМ</div>
+              <p style="font-size:13.5px; line-height:1.45;">
+                Комплексное GEO в крупных агентствах стоит 130 000 - 300 000+ ₽/мес и часто ограничивается отчётами. Мы опираемся на собственную проверенную методику и реальный кейс с нуля.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sheet-foot">
+          <span>РЕЗУЛЬТАТ: РОСТ ОРГАНИКИ И РЕКОМЕНДАЦИЙ В НЕЙРОСЕТЯХ БЕЗ ПОСТОЯННОГО СЛИВА БЮДЖЕТА В РЕКЛАМУ</span>
+          <span>СРОК СТАРТА: 7 - 14 ДНЕЙ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== СЛАЙД 5: САЙТЫ ПОД КЛЮЧ ==================== -->
+    <section class="slide" id="s5" data-title="02. Сайты любой сложности под ключ">
+      <div class="sheet">
+        <span class="cross-mark cm-tl">+</span><span class="cross-mark cm-tr">+</span>
+        <span class="cross-mark cm-bl">+</span><span class="cross-mark cm-br">+</span>
+
+        <div class="sheet-meta anim" style="--d:0">
+          <span>FIG. 05 // MODULE 02 - WEB</span>
+          <span>РАЗРАБОТКА САЙТОВ ПОД КЛЮЧ</span>
+          <span>СРАЗУ С GEO-ОСНОВОЙ</span>
+        </div>
+
+        <div class="anim" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; --d:1;">
+          <h2>Сайты под ключ - <span class="hl">быстрые и готовые к GEO</span></h2>
+          <!-- ЦЕНА САЙТОВ -->
+          <div class="price-tag" id="sitePriceTag"><small>от</small> 60 000 ₽</div>
+        </div>
+
+        <div class="bp-tabs anim" style="--d:2" role="tablist">
+          <button type="button" class="active" data-site-tab="landing">Лендинг (от 60 000 ₽)</button>
+          <button type="button" data-site-tab="multi">Многостраничник / Каталог (от 120 000 ₽)</button>
+        </div>
+
+        <div class="grid-2 anim" style="--d:3">
+          <div class="box shadow" id="siteWhatBox">
+            <h3 id="siteTitle">Лендинг под ключ - запуск от 3 рабочих дней</h3>
+            <ul class="check-list" id="siteList">
+              <li><strong>Проектирование и дизайн:</strong> продающая структура, чистая визуальная система, адаптив под телефон, планшет и десктоп.</li>
+              <li><strong>Современный быстрый стек:</strong> лёгкая загрузка, плавные анимации без тормозов на телефонах.</li>
+              <li><strong>Встроенная автоматизация:</strong> формы заявок сразу в Telegram и CRM, опционально - встроенный цифровой сотрудник.</li>
+              <li><strong>Базовая SEO + GEO-подготовка:</strong> правильная структура заголовков, микроразметка и скорость, которую любят поисковики и ИИ.</li>
+            </ul>
+          </div>
+
+          <div style="display:grid; gap:14px;">
+            <div class="box lime-bg">
+              <h3>Что вы получаете на руки</h3>
+              <ul class="check-list">
+                <li><strong>Работающий сайт</strong> на вашем домене с HTTPS и Яндекс.Метрикой.</li>
+                <li><strong>Полное владение:</strong> исходный код в вашем GitHub и все доступы на компанию - никакой привязки к конструкторам.</li>
+                <li><strong>Инструкция и передача:</strong> показываем, как легко менять тексты, акции и цены без программиста.</li>
+              </ul>
+            </div>
+
+            <div class="box">
+              <div style="display:flex; justify-content:space-between; font-family:var(--mono); font-size:12px; font-weight:700;">
+                <span>СРОК СДАЧИ</span>
+                <span id="siteTerm">ОТ 3 РАБОЧИХ ДНЕЙ</span>
+              </div>
+              <p style="font-size:13.5px; color:var(--ink-soft);">
+                Связка «Новый сайт + GEO-продвижение» даёт максимальный эффект: не нужно переделывать чужой устаревший код, фундамент под нейросети заложен с первого дня.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sheet-foot">
+          <span>ПЕРЕДАЧА ИСХОДНОГО КОДА И ДОСТУПОВ ПОСЛЕ СДАЧИ</span>
+          <span>ДОСТУПНА СВЯЗКА С GEO И ЧАТ-БОТОМ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== СЛАЙД 6: ЦИФРОВЫЕ СОТРУДНИКИ 24/7 ==================== -->
+    <section class="slide" id="s6" data-title="03. Цифровые сотрудники 24/7">
+      <div class="sheet">
+        <span class="cross-mark cm-tl">+</span><span class="cross-mark cm-tr">+</span>
+        <span class="cross-mark cm-bl">+</span><span class="cross-mark cm-br">+</span>
+
+        <div class="sheet-meta anim" style="--d:0">
+          <span>FIG. 06 // MODULE 03 - AI AGENTS</span>
+          <span>ЦИФРОВЫЕ СОТРУДНИКИ 24/7</span>
+          <span>КАК ЖИВОЙ ЧЕЛОВЕК</span>
+        </div>
+
+        <div class="anim" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; --d:1;">
+          <h2>Цифровой администратор <span class="hl">на связи 24/7</span></h2>
+          <!-- ЦЕНА ЦИФРОВЫХ СОТРУДНИКОВ -->
+          <div class="price-tag"><small>от</small> 80 000 ₽</div>
+        </div>
+
+        <div class="grid-12 anim" style="--d:2">
+          <!-- Левая колонка: возможности -->
+          <div style="display:grid; gap:14px;">
+            <div class="box shadow">
+              <h3>Неощутим как робот - работает как сильный менеджер</h3>
+              <ul class="check-list">
+                <li><strong>Живое общение:</strong> естественный стиль речи под голос бренда, человеческие паузы, статус <strong>«печатает...»</strong> - клиент воспринимает его как живого администратора.</li>
+                <li><strong>Обучен на вашей базе:</strong> знает прайсы, услуги, сроки, условия, частые возражения и не придумывает лишнего.</li>
+                <li><strong>Все каналы сразу:</strong> виджет прямо на сайте, Telegram, WhatsApp, VK и передача карточек в CRM.</li>
+                <li><strong>Квалификация и запись:</strong> выявляет задачу, бюджет и контакты, записывает на звонок или встречу и передаёт готовую заявку человеку.</li>
+                <li><strong>Дополнительный модуль:</strong> автоматический ИИ-разбор звонков и переписок отдела продаж с коротким отчётом руководителю.</li>
+              </ul>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <span class="badge lime">САЙТ</span>
+              <span class="badge">TELEGRAM</span>
+              <span class="badge">WHATSAPP</span>
+              <span class="badge">VK</span>
+              <span class="badge">CRM / 1С</span>
+              <span class="badge dark">ОТ 14 ДНЕЙ ДО MVP</span>
+            </div>
+          </div>
+
+          <!-- Правая колонка: живой симулятор диалога -->
+          <div class="chat-sim">
+            <div class="chat-head">
+              <span>DEMO // ВИДЖЕТ НА САЙТЕ</span>
+              <span class="chat-status"><i></i> ОНЛАЙН 24/7</span>
+            </div>
+            <div class="chat-body" id="chatBody">
+              <!-- Сообщения подставляются скриптом -->
+            </div>
+            <div class="chat-foot">
+              <span style="font-family:var(--mono); font-size:11px; color:var(--muted);">Симуляция ответа в 23:40</span>
+              <button class="hud-btn no-print" id="replayChatBtn" type="button">Повторить диалог ↻</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sheet-foot">
+          <span>ЗАПУСК ПЕРВОЙ ВЕРСИИ ЗА 14 ДНЕЙ + 7 ДНЕЙ НАБЛЮДЕНИЯ НА РЕАЛЬНЫХ ДИАЛОГАХ</span>
+          <span>НА РЫНКЕ: 80 - 350 ТЫС. ₽</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== СЛАЙД 7: КОНТЕНТ-ЗАВОД ==================== -->
+    <section class="slide" id="s7" data-title="04. Автономный контент-завод">
+      <div class="sheet">
+        <span class="cross-mark cm-tl">+</span><span class="cross-mark cm-tr">+</span>
+        <span class="cross-mark cm-bl">+</span><span class="cross-mark cm-br">+</span>
+
+        <div class="sheet-meta anim" style="--d:0">
+          <span>FIG. 07 // MODULE 04 - CONTENT FACTORY</span>
+          <span>АВТОНОМНОЕ ВИДЕОПРОИЗВОДСТВО И КРОССПОСТИНГ</span>
+          <span>ПРОВЕРЕНО НА СЕБЕ</span>
+        </div>
+
+        <div class="anim" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; --d:1;">
+          <h2>Автономный <span class="hl">контент-завод</span> под ключ</h2>
+          <!-- ЦЕНА КОНТЕНТ-ЗАВОДА -->
+          <div class="price-tag"><small>от</small> 90 000 ₽</div>
+        </div>
+
+        <p class="lead anim" style="--d:2">
+          От одной короткой идеи или ссылки на ролик конкурента - до готового смонтированного видео с цифровым аватаром и автоматической выкладки сразу во все соцсети. Без студии, операторов и ручного постинга.
+        </p>
+
+        <!-- Схема конвейера -->
+        <div class="pipeline anim" style="--d:3">
+          <div class="pipe-step">
+            <span class="pipe-num">ШАГ 01</span>
+            <h3>Идея или тренд</h3>
+            <p style="font-size:13.5px; color:var(--ink-soft);">Вы скидываете тему, новость или пример конкурента (или агент сам собирает инфоповоды).</p>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num">ШАГ 02</span>
+            <h3>Сценарий и хук</h3>
+            <p style="font-size:13.5px; color:var(--ink-soft);">ИИ пишет сильный сценарий с удержанием, адаптированный под ваш бизнес и тон общения.</p>
+          </div>
+          <div class="pipe-step active-step">
+            <span class="pipe-num">ШАГ 03</span>
+            <h3>Аватар и сборка</h3>
+            <p style="font-size:13.5px;">Цифровой аватар спикера (HeyGen / ИИ-видео), субтитры, динамика и обложка собираются автоматически.</p>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num">ШАГ 04</span>
+            <h3>Агент-публикатор</h3>
+            <p style="font-size:13.5px; color:var(--ink-soft);">Отдельный агент сам публикует ролик с описаниями в YouTube Shorts, VK Клипы, Reels, Telegram и TikTok.</p>
+          </div>
+        </div>
+
+        <div class="grid-2 anim" style="--d:4">
+          <div class="box shadow">
+            <h3>Наш собственный рабочий конвейер</h3>
+            <p style="font-size:14px; color:var(--ink-soft);">
+              Эта связка уже построена и работает для наших собственных медиа: генерация роликов с цифровым аватаром + автоматический кросспостинг. Внедряем и настраиваем аналогичный конвейер под лицо и стиль вашего бренда.
+            </p>
+          </div>
+          <div class="box dark-bg">
+            <div style="font-family:var(--mono); font-size:11.5px; color:var(--lime);">ЭКОНОМИКА ПРОТИВ СЪЁМОК</div>
+            <p style="font-size:14px;">
+              Одна классическая съёмочная смена (студия, свет, оператор, монтаж) обходится от 40-50 тыс. ₽ за раз. Контент-завод позволяет выпускать ролики регулярно без привязки к графику спикера.
+            </p>
+          </div>
+        </div>
+
+        <div class="sheet-foot">
+          <span>ПОЛНЫЙ ЦИКЛ: СЦЕНАРИЙ -> ЦИФРОВОЙ АВАТАР -> МОНТАЖ -> КРОССПОСТИНГ</span>
+          <span>ЗАПУСК КОНВЕЙЕРА: ОТ 10 ДНЕЙ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== СЛАЙД 8: ЛИДОГЕНЕРАЦИЯ И ПАРСЕРЫ ==================== -->
+    <section class="slide" id="s8" data-title="05. Лидогенерация, парсеры и рассылки">
+      <div class="sheet">
+        <span class="cross-mark cm-tl">+</span><span class="cross-mark cm-tr">+</span>
+        <span class="cross-mark cm-bl">+</span><span class="cross-mark cm-br">+</span>
+
+        <div class="sheet-meta anim" style="--d:0">
+          <span>FIG. 08 // MODULE 05 - OUTBOUND</span>
+          <span>АВТОНОМНАЯ ЛИДОГЕНЕРАЦИЯ И ПАРСИНГ</span>
+          <span>АКТИВНЫЙ ПОТОК ЗАЯВОК</span>
+        </div>
+
+        <div class="anim" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; --d:1;">
+          <h2>Парсеры, базы и <span class="hl">автономные рассылки</span></h2>
+          <!-- ЦЕНА ЛИДОГЕНЕРАЦИИ -->
+          <div class="price-tag"><small>от</small> 80 000 ₽</div>
+        </div>
+
+        <div class="grid-3 anim" style="--d:2">
+          <div class="box shadow">
+            <span class="badge lime">01 // СВОИ ПАРСЕРЫ</span>
+            <h3>Сбор целевых баз и аналитика рынка</h3>
+            <p style="font-size:14px; color:var(--ink-soft);">
+              Пишем собственные парсеры под ваши источники: сбор контактов потенциальных B2B-клиентов, а также регулярный мониторинг цен, акций и ассортимента конкурентов в удобную таблицу.
+            </p>
+          </div>
+
+          <div class="box shadow">
+            <span class="badge lime">02 // ИИ-АУТРИЧ</span>
+            <h3>Персональная рассылка вместо спама</h3>
+            <p style="font-size:14px; color:var(--ink-soft);">
+              Система сама изучает сайт или карточку компании-получателя и формирует адресное предложение под её конкретную задачу. Цифровые сотрудники ведут цепочку касаний и напоминаний.
+            </p>
+          </div>
+
+          <div class="box shadow">
+            <span class="badge lime">03 // РЕАКТИВАЦИЯ</span>
+            <h3>Возврат «спящих» клиентов</h3>
+            <p style="font-size:14px; color:var(--ink-soft);">
+              Автоматическая работа с вашей текущей базой: аккуратные персональные касания с напоминанием об услуге, продлении, сезонном предложении или новом продукте.
+            </p>
+          </div>
+        </div>
+
+        <div class="box anim" style="--d:3; background:var(--surface-alt);">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; align-items:center;">
+            <div>
+              <div style="font-family:var(--mono); font-size:12px; font-weight:700;">АВТОМАТИКА С КОНТРОЛЕМ КАЧЕСТВА</div>
+              <p style="font-size:14px; color:var(--ink-soft); margin-top:4px;">
+                Настраиваем защиту почты от спама, проверку адресов, дневные лимиты, автоматические отчёты и передачу тёплых ответов напрямую в ваш Telegram или CRM.
+              </p>
+            </div>
+            <span class="badge dark">ОТ 7 ДНЕЙ ДО ЗАПУСКА</span>
+          </div>
+        </div>
+
+        <div class="sheet-foot">
+          <span>ОТДЕЛЬНЫЙ ПАРСЕР ИЛИ ПОЛНЫЙ КОНВЕЙЕР «СБОР -> ПРОВЕРКА -> РАССЫЛКА -> CRM»</span>
+          <span>НА РЫНКЕ: 60 - 200+ ТЫС. ₽</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== СЛАЙД 9: СВОЯ CRM И ВНУТРЕННИЕ СИСТЕМЫ ==================== -->
+    <section class="slide" id="s9" data-title="06. Своя CRM и автоматизация рутины">
+      <div class="sheet">
+        <span class="cross-mark cm-tl">+</span><span class="cross-mark cm-tr">+</span>
+        <span class="cross-mark cm-bl">+</span><span class="cross-mark cm-br">+</span>
+
+        <div class="sheet-meta anim" style="--d:0">
+          <span>FIG. 09 // MODULE 06 - CUSTOM SOFTWARE</span>
+          <span>СОБСТВЕННЫЕ СИСТЕМЫ И CRM</span>
+          <span>БЕЗ ВЕЧНЫХ ПОДПИСОК</span>
+        </div>
+
+        <div class="anim" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; --d:1;">
+          <h2>Собственная CRM и <span class="hl">автоматизация процессов</span></h2>
+          <!-- ЦЕНА СВОЕЙ CRM И СИСТЕМ -->
+          <div class="price-tag"><small>от</small> 150 000 ₽</div>
+        </div>
+
+        <div class="grid-2 anim" style="--d:2">
+          <div class="box shadow">
+            <h3>Когда это нужно бизнесу</h3>
+            <ul class="check-list">
+              <li><strong>Коробочные CRM перегружены и дороги:</strong> вы платите ежемесячно за десятки лицензий, а сотрудники пользуются 15% функций.</li>
+              <li><strong>Данные разбросаны:</strong> заявки с сайта, звонки, таблицы, склад и отчёты приходится сводить руками.</li>
+              <li><strong>Нужен пульт в кармане:</strong> руководитель хочет видеть цифры дня, новые заявки и статус работы прямо в Telegram.</li>
+            </ul>
+          </div>
+
+          <div class="box lime-bg shadow">
+            <h3>Что мы собираем</h3>
+            <ul class="check-list">
+              <li><strong>Лёгкая собственная CRM:</strong> только нужные вам поля, воронка, телефония, история сделок и без абонентской платы за каждого менеджера.</li>
+              <li><strong>Telegram-пульты и дашборды:</strong> автоматические ежедневные сводки для руководителя и отдела маркетинга.</li>
+              <li><strong>Связки и доработки:</strong> соединяем сайт, CRM, мессенджеры, таблицы и 1С в единый рабочий контур.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-3 anim" style="--d:3">
+          <div class="mini-kpi">
+            <b>0 ₽ / мес</b>
+            <span>нет лицензионной платы за каждого нового сотрудника в своей CRM</span>
+          </div>
+          <div class="mini-kpi">
+            <b>100% ваш код</b>
+            <span>система разворачивается на ваших серверах, база остаётся у вас</span>
+          </div>
+          <div class="mini-kpi">
+            <b>2 - 4 нед.</b>
+            <span>сборка первой рабочей версии под конкретные процессы компании</span>
+          </div>
+        </div>
+
+        <div class="sheet-foot">
+          <span>МОЖЕМ ДОСТРОИТЬ МОДУЛИ К ВАШЕЙ ТЕКУЩЕЙ CRM ИЛИ СОБРАТЬ СВОЮ С НУЛЯ</span>
+          <span>НА РЫНКЕ MVP CRM: 300 - 700 ТЫС. ₽</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== СЛАЙД 10: ФОРМАТЫ СТАРТА И ЭТАПЫ ==================== -->
+    <section class="slide" id="s10" data-title="Форматы старта и этапы работы">
+      <div class="sheet">
+        <span class="cross-mark cm-tl">+</span><span class="cross-mark cm-tr">+</span>
+        <span class="cross-mark cm-bl">+</span><span class="cross-mark cm-br">+</span>
+
+        <div class="sheet-meta anim" style="--d:0">
+          <span>FIG. 10 // ENGAGEMENT MODELS</span>
+          <span>ФОРМАТЫ ЗАПУСКА И ОРИЕНТИРЫ БЮДЖЕТА</span>
+          <span>ПРОЗРАЧНЫЙ СТАРТ</span>
+        </div>
+
+        <h2 class="anim" style="--d:1">Как удобнее <span class="hl">начать работу</span></h2>
+
+        <!-- 3 формата пакетов (ЦЕНЫ "ОТ") -->
+        <div class="grid-3 anim" style="--d:2">
+          <div class="pack-card">
+            <div style="display:grid; gap:10px;">
+              <span class="badge">ФОРМАТ 01 // ПИЛОТ</span>
+              <h3>Точечный запуск</h3>
+              <div class="pack-price">от 60 000 ₽</div>
+              <p style="font-size:13.5px; color:var(--ink-soft);">Чтобы быстро проверить нас в деле на одной понятной задаче без больших бюджетов:</p>
+              <ul class="check-list">
+                <li>Лендинг под ключ (от 60 000 ₽)</li>
+                <li>Цифровой сотрудник (от 80 000 ₽)</li>
+                <li>Парсер / рассылка (от 80 000 ₽)</li>
+                <li>GEO-продвижение (от 150 000 ₽)</li>
+              </ul>
+            </div>
+            <button class="btn secondary" type="button" onclick="goSlide(10)" style="width:100%;">Обсудить пилот →</button>
+          </div>
+
+          <div class="pack-card featured">
+            <div style="display:grid; gap:10px;">
+              <span class="badge dark">ФОРМАТ 02 // СВЯЗКА (ВЫГОДА 10%)</span>
+              <h3>Трафик + Конверсия</h3>
+              <div class="pack-price">от 260 000 ₽</div>
+              <p style="font-size:13.5px; font-weight:600;">Готовая связка, которая сразу привлекает клиентов из нейросетей и обрабатывает их 24/7:</p>
+              <ul class="check-list">
+                <li><strong>Сайт под ключ</strong> с GEO-фундаментом</li>
+                <li><strong>GEO-продвижение</strong> в Алисе и ChatGPT</li>
+                <li><strong>Цифровой администратор 24/7</strong> на сайте и в мессенджерах</li>
+                <li>Пакетная скидка 10% на комплекс</li>
+              </ul>
+            </div>
+            <button class="btn" style="width:100%; background:var(--ink); color:var(--lime);" type="button" onclick="goSlide(10)">Запросить расчёт →</button>
+          </div>
+
+          <div class="pack-card">
+            <div style="display:grid; gap:10px;">
+              <span class="badge">ФОРМАТ 03 // МАСШТАБ</span>
+              <h3>Полный ИИ-контур</h3>
+              <div class="pack-price">по аудиту</div>
+              <p style="font-size:13.5px; color:var(--ink-soft);">Индивидуальная архитектура под цели отдела маркетинга и продаж:</p>
+              <ul class="check-list">
+                <li>GEO + многостраничный сайт</li>
+                <li>Сеть цифровых сотрудников</li>
+                <li>Автономный контент-завод</li>
+                <li>Лидогенерация и своя CRM</li>
+              </ul>
+            </div>
+            <button class="btn secondary" type="button" onclick="goSlide(10)" style="width:100%;">Назначить разбор →</button>
+          </div>
+        </div>
+
+        <!-- Порядок работы -->
+        <div class="roadmap-strip anim" style="--d:3">
+          <div class="rm-item">
+            <b>01 // АУДИТ (0 ₽)</b>
+            30 минут разбора задач и экспресс-проверка видимости в ИИ
+          </div>
+          <div class="rm-item">
+            <b>02 // СМЕТА</b>
+            Фиксируем объём, сроки и финальную цену до старта
+          </div>
+          <div class="rm-item">
+            <b>03 // ПИЛОТ</b>
+            Запускаем рабочую систему за 3-14 дней, тестируем на живых данных
+          </div>
+          <div class="rm-item">
+            <b>04 // ПЕРЕДАЧА</b>
+            Отдаём все доступы и код, обучаем команду и масштабируем
+          </div>
+        </div>
+
+        <div class="sheet-foot">
+          <span>РАБОТАЕМ ПОЭТАПНО: 50% НА СТАРТЕ, 50% ПОСЛЕ ПРИЁМКИ</span>
+          <span>ФИНАЛЬНАЯ ЦЕНА НЕ МЕНЯЕТСЯ В ХОДЕ РАБОТЫ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== СЛАЙД 11: СЛЕДУЮЩИЙ ШАГ И КОНТАКТЫ ==================== -->
+    <section class="slide" id="s11" data-title="Бесплатный аудит и контакты">
+      <div class="sheet">
+        <span class="cross-mark cm-tl">+</span><span class="cross-mark cm-tr">+</span>
+        <span class="cross-mark cm-bl">+</span><span class="cross-mark cm-br">+</span>
+
+        <div class="sheet-meta anim" style="--d:0">
+          <span>FIG. 11 // NEXT STEP</span>
+          <span>БЕСПЛАТНЫЙ ПЕРВЫЙ ШАГ</span>
+          <span>THE HYPE UNIVERSE</span>
+        </div>
+
+        <div class="contact-grid anim" style="--d:1">
+          <div style="display:grid; gap:18px; align-content:center;">
+            <span class="badge lime" style="justify-self:start;">0 ₽ - БЕЗ ОБЯЗАТЕЛЬСТВ</span>
+            <h2>Бесплатный разбор <span class="hl">за 30 минут</span></h2>
+            <p class="lead">
+              Не нужно сразу принимать решение о внедрении. На коротком созвоне мы разберём ваши задачи и покажем конкретную картину на ваших данных:
+            </p>
+            <ul class="check-list">
+              <li><strong>Проверим Алису и ChatGPT:</strong> кого нейросети прямо сейчас рекомендуют в вашей нише и почему.</li>
+              <li><strong>Найдём точки быстрого роста:</strong> где ИИ-сотрудник, сайт или автоматизация окупятся быстрее всего.</li>
+              <li><strong>Дадим план и смету:</strong> точные сроки, объём работ и бюджет без скрытых доплат.</li>
+            </ul>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;" class="no-print">
+              <a class="btn" href="https://t.me/ronnimaks" target="_blank" rel="noopener">Написать в Telegram ↗</a>
+              <button class="btn secondary" type="button" onclick="window.print()">Сохранить в PDF</button>
+            </div>
+          </div>
+
+          <!-- Карточка контактов -->
+          <div class="contact-card">
+            <div style="display:grid; gap:8px;">
+              <div style="font-family:var(--mono); font-size:12px; color:var(--lime); letter-spacing:0.08em;">ПРЯМОЙ КОНТАКТ</div>
+              <div style="font-size:28px; font-weight:800; letter-spacing:-0.02em;">THE HYPE UNIVERSE</div>
+              <p style="font-size:14px; opacity:0.78;">
+                ИИ-системы, GEO-продвижение, сайты и автоматизация для бизнеса под ключ.
+              </p>
+            </div>
+
+            <div style="display:grid; gap:10px;">
+              <a class="contact-link" href="tel:+79961260245">
+                <span>+7 996 126-02-45</span>
+                <span>ТЕЛЕФОН ↗</span>
+              </a>
+              <a class="contact-link" href="https://t.me/ronnimaks" target="_blank" rel="noopener">
+                <span>@ronnimaks</span>
+                <span>TELEGRAM ↗</span>
+              </a>
+              <a class="contact-link" href="https://potok-case-transcribsi.vercel.app/" target="_blank" rel="noopener">
+                <span>Кейс «Поток» (GEO)</span>
+                <span>ОТКРЫТЬ ↗</span>
+              </a>
+            </div>
+
+            <div style="font-family:var(--mono); font-size:11px; opacity:0.65; border-top:1px dashed rgba(255,255,255,0.25); padding-top:12px;">
+              НАПИШИТЕ В TELEGRAM СЛОВО «АУДИТ» - ПОДБЕРЁМ УДОБНОЕ ОКНО НА БЛИЖАЙШИЙ ДЕНЬ
+            </div>
+          </div>
+        </div>
+
+        <div class="sheet-foot">
+          <span>THE HYPE UNIVERSE // 2026</span>
+          <span>КОНЕЦ ПРЕЗЕНТАЦИИ - НАЖМИТЕ HOME ЧТОБЫ ВЕРНУТЬСЯ В НАЧАЛО</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =================================================================
+       ИНТЕРАКТИВНАЯ ЛОГИКА ПРЕЗЕНТАЦИИ
+       ================================================================= */
+    (function () {
+      var deck = document.getElementById('deck');
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+      var total = slides.length;
+      var current = 0;
+
+      var progressFill = document.getElementById('progressFill');
+      var slideCounter = document.getElementById('slideCounter');
+      var rail = document.getElementById('rail');
+      var tocList = document.getElementById('tocList');
+      var tocDrawer = document.getElementById('tocDrawer');
+      var tocToggle = document.getElementById('tocToggle');
+
+      function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+      /* 1. Построение правого рельса и оглавления */
+      var railDots = [];
+      var tocBtns = [];
+      slides.forEach(function (slide, idx) {
+        var title = slide.getAttribute('data-title') || ('Слайд ' + (idx + 1));
+
+        var dot = document.createElement('a');
+        dot.href = '#' + slide.id;
+        dot.title = pad(idx + 1) + ' - ' + title;
+        dot.setAttribute('aria-label', title);
+        dot.addEventListener('click', function (e) {
+          e.preventDefault();
+          goSlide(idx);
+        });
+        rail.appendChild(dot);
+        railDots.push(dot);
+
+        var li = document.createElement('li');
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.innerHTML = '<span class="num">' + pad(idx + 1) + '</span><span>' + title + '</span>';
+        btn.addEventListener('click', function () {
+          tocDrawer.classList.remove('open');
+          goSlide(idx);
+        });
+        li.appendChild(btn);
+        tocList.appendChild(li);
+        tocBtns.push(btn);
+      });
+
+      /* 2. Плавный переход к слайду */
+      window.goSlide = function (idx) {
+        idx = Math.max(0, Math.min(total - 1, idx));
+        slides[idx].scrollIntoView({ behavior: 'smooth' });
+      };
+
+      document.getElementById('prevBtn').addEventListener('click', function () { goSlide(current - 1); });
+      document.getElementById('nextBtn').addEventListener('click', function () { goSlide(current + 1); });
+      document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+
+      tocToggle.addEventListener('click', function () {
+        tocDrawer.classList.toggle('open');
+      });
+      document.addEventListener('click', function (e) {
+        if (!tocDrawer.contains(e.target) && e.target !== tocToggle) {
+          tocDrawer.classList.remove('open');
+        }
+      });
+
+      /* 3. Управление клавиатурой */
+      document.addEventListener('keydown', function (e) {
+        if (['INPUT', 'TEXTAREA'].indexOf(e.target.tagName) > -1) return;
+        if (e.key === 'Escape') { tocDrawer.classList.remove('open'); return; }
+        if (['ArrowDown', 'PageDown', 'ArrowRight', ' '].indexOf(e.key) > -1) {
+          if (e.target.tagName === 'BUTTON' && e.key === ' ') return;
+          e.preventDefault();
+          goSlide(current + 1);
+        } else if (['ArrowUp', 'PageUp', 'ArrowLeft'].indexOf(e.key) > -1) {
+          e.preventDefault();
+          goSlide(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goSlide(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goSlide(total - 1);
+        }
+      });
+
+      /* 4. Отслеживание активного слайда */
+      var chatStartedOnce = false;
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var idx = slides.indexOf(entry.target);
+          current = idx;
+          slideCounter.textContent = 'FIG. ' + pad(idx + 1) + ' / ' + pad(total);
+          progressFill.style.width = ((idx + 1) / total * 100) + '%';
+
+          railDots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+          tocBtns.forEach(function (b, i) { b.classList.toggle('active', i === idx); });
+
+          if (!entry.target.classList.contains('go')) {
+            entry.target.classList.add('go');
+          }
+          if (entry.target.id === 's6' && !chatStartedOnce) {
+            chatStartedOnce = true;
+            runChatSimulation();
+          }
+        });
+      }, { root: deck, threshold: 0.45 });
+
+      slides.forEach(function (s) { observer.observe(s); });
+
+      /* 5. Интерактив графика "Поток" на слайде 4 */
+      var bars = Array.prototype.slice.call(document.querySelectorAll('.step-bar'));
+      var readout = document.getElementById('potokReadout');
+      function pickBar(bar) {
+        bars.forEach(function (b) {
+          b.classList.remove('active');
+          b.setAttribute('fill', '#FFFFFF');
+        });
+        bar.classList.add('active');
+        bar.setAttribute('fill', '#C8FF00');
+        readout.innerHTML = '<span>ТОЧКА: ' + bar.getAttribute('data-label').toUpperCase() + '</span><span>' + bar.getAttribute('data-val').toUpperCase() + '</span>';
+      }
+      bars.forEach(function (bar) {
+        bar.addEventListener('pointerenter', function () { pickBar(bar); });
+        bar.addEventListener('click', function () { pickBar(bar); });
+      });
+
+      /* 6. Переключатель тарифов сайтов на слайде 5 */
+      var siteData = {
+        landing: {
+          price: '<small>от</small> 60 000 ₽',
+          title: 'Лендинг под ключ - запуск от 3 рабочих дней',
+          term: 'ОТ 3 РАБОЧИХ ДНЕЙ',
+          items: [
+            '<strong>Проектирование и дизайн:</strong> продающая структура, чистая визуальная система, адаптив под телефон, планшет и десктоп.',
+            '<strong>Современный быстрый стек:</strong> лёгкая загрузка, плавные анимации без тормозов на телефонах.',
+            '<strong>Встроенная автоматизация:</strong> формы заявок сразу в Telegram и CRM, опционально - встроенный цифровой сотрудник.',
+            '<strong>Базовая SEO + GEO-подготовка:</strong> правильная структура заголовков, микроразметка и скорость, которую любят поисковики и ИИ.'
+          ]
+        },
+        multi: {
+          price: '<small>от</small> 120 000 ₽',
+          title: 'Многостраничный сайт или каталог - 10 - 15 рабочих дней',
+          term: '10 - 15 РАБОЧИХ ДНЕЙ',
+          items: [
+            '<strong>Архитектура и каталог:</strong> отдельные посадочные страницы под каждое направление, фильтры, поиск и калькуляторы.',
+            '<strong>Удобная админка и интеграции:</strong> подключение CRM, онлайн-оплаты, склада или 1С, обновление позиций без программиста.',
+            '<strong>Глубокая GEO + SEO-структура:</strong> автоматическая карта сайта, микроразметка карточек и страницы-ответы под запросы в ИИ.',
+            '<strong>Безопасный переезд:</strong> сохранение старых позиций и настройка редиректов, если вы обновляете существующий сайт.'
+          ]
+        }
+      };
+
+      var siteTabBtns = Array.prototype.slice.call(document.querySelectorAll('[data-site-tab]'));
+      siteTabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-site-tab');
+          var d = siteData[key];
+          siteTabBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          document.getElementById('sitePriceTag').innerHTML = d.price;
+          document.getElementById('siteTitle').textContent = d.title;
+          document.getElementById('siteTerm').textContent = d.term;
+          document.getElementById('siteList').innerHTML = d.items.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+        });
+      });
+
+      /* 7. Живой симулятор цифрового сотрудника на слайде 6 */
+      var chatBody = document.getElementById('chatBody');
+      var chatTimers = [];
+
+      function clearChatTimers() {
+        chatTimers.forEach(function (t) { clearTimeout(t); });
+        chatTimers = [];
+      }
+
+      function addMsg(type, text, timeStr) {
+        var div = document.createElement('div');
+        div.className = 'msg ' + type;
+        div.innerHTML = text + (timeStr ? '<time>' + timeStr + '</time>' : '');
+        chatBody.appendChild(div);
+      }
+
+      function showTyping() {
+        var div = document.createElement('div');
+        div.className = 'typing-row';
+        div.id = 'typingIndicator';
+        div.innerHTML = '<span>Администратор печатает</span><span class="typing-dots"><span></span><span></span><span></span></span>';
+        chatBody.appendChild(div);
+      }
+
+      function hideTyping() {
+        var el = document.getElementById('typingIndicator');
+        if (el) el.remove();
+      }
+
+      function runChatSimulation() {
+        clearChatTimers();
+        chatBody.innerHTML = '';
+
+        addMsg('client', 'Добрый вечер! Подскажите, можно записаться на консультацию на завтра после 15:00? И какая стартовая цена?', '23:40');
+
+        chatTimers.push(setTimeout(function () {
+          showTyping();
+        }, 550));
+
+        chatTimers.push(setTimeout(function () {
+          hideTyping();
+          addMsg('agent', 'Добрый вечер! Да, завтра есть свободные окна в 15:30 и 17:00. Базовая стоимость - от 60 000 ₽, точную смету зафиксируем после короткого разбора. Подскажите, какое время вам удобнее и как вас зовут?', '23:40');
+        }, 1900));
+
+        chatTimers.push(setTimeout(function () {
+          addMsg('client', 'Давайте в 15:30. Алексей, +7 999 000-11-22', '23:41');
+        }, 3200));
+
+        chatTimers.push(setTimeout(function () {
+          showTyping();
+        }, 3700));
+
+        chatTimers.push(setTimeout(function () {
+          hideTyping();
+          addMsg('agent', 'Алексей, записал вас на завтра в 15:30. За час до созвона пришлю напоминание. Хорошего вечера!', '23:41');
+        }, 4900));
+
+        chatTimers.push(setTimeout(function () {
+          addMsg('crm-note', 'CRM // СДЕЛКА СОЗДАНА · АЛЕКСЕЙ · ЗАПИСЬ НА 15:30 · УВЕДОМЛЕНИЕ МЕНЕДЖЕРУ ОТПРАВЛЕНО');
+        }, 5400));
+      }
+
+      document.getElementById('replayChatBtn').addEventListener('click', runChatSimulation);
+      /* Показываем статичное начальное состояние для печати / до первого входа */
+      addMsg('client', 'Добрый вечер! Подскажите, можно записаться на консультацию на завтра после 15:00?', '23:40');
+      addMsg('agent', 'Добрый вечер! Да, завтра есть свободные окна в 15:30 и 17:00. Подскажите ваше имя и удобное время - сразу закреплю слот.', '23:40');
+      addMsg('crm-note', 'CRM // СДЕЛКА СОЗДАНА АВТОМАТИЧЕСКИ · 23:41');
+    })();
+  </script>
+</body>
+</html>
