@@ -301,7 +301,7 @@
       scroll-snap-align: start;
       display: grid;
       place-items: center;
-      padding: 66px 52px 66px 28px;
+      padding: 62px 52px 62px 28px;
       position: relative;
     }
 
@@ -317,9 +317,9 @@
       border: var(--border);
       box-shadow: var(--shadow-hard);
       position: relative;
-      padding: 36px 42px 32px;
+      padding: 28px 36px 24px;
       display: grid;
-      gap: 22px;
+      gap: 18px;
     }
 
     /* Перекрестия-реперы (+) как на инженерных чертежах */
@@ -501,6 +501,7 @@
       gap: 10px;
       align-content: start;
       position: relative;
+      min-width: 0;
     }
     .box.shadow { box-shadow: var(--shadow-sm); }
     .box.lime-bg { background: var(--lime); }
@@ -511,6 +512,7 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .grid-12 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start; }
+    .grid-2 > *, .grid-3 > *, .grid-12 > *, .hero-wrap > *, .contact-grid > * { min-width: 0; }
 
     .check-list {
       list-style: none;
@@ -520,15 +522,18 @@
       gap: 9px;
     }
     .check-list li {
-      display: grid;
-      grid-template-columns: 20px 1fr;
-      gap: 8px;
-      align-items: start;
+      display: block;
+      position: relative;
+      padding-left: 22px;
       font-size: 14.5px;
+      line-height: 1.48;
       color: var(--ink-soft);
     }
     .check-list li::before {
       content: "→";
+      position: absolute;
+      left: 0;
+      top: 0;
       font-family: var(--mono);
       font-weight: 700;
       color: var(--ink);
@@ -539,8 +544,8 @@
     .slide .anim { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: no-preference) {
       .slide.go .anim {
-        animation: bpIn 0.55s var(--ease) both;
-        animation-delay: calc(var(--d, 0) * 70ms);
+        animation: bpIn 0.38s var(--ease) both;
+        animation-delay: calc(var(--d, 0) * 45ms);
       }
       @keyframes bpIn {
         from { opacity: 0; transform: translateY(16px); }
@@ -1623,8 +1628,8 @@
         </div>
 
         <div class="box anim" style="--d:3; background:var(--surface-alt);">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; align-items:center;">
-            <div>
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; align-items:center;">
+            <div style="flex:1 1 480px; min-width:0;">
               <div style="font-family:var(--mono); font-size:12px; font-weight:700;">АВТОМАТИКА С КОНТРОЛЕМ КАЧЕСТВА</div>
               <p style="font-size:14px; color:var(--ink-soft); margin-top:4px;">
                 Настраиваем защиту почты от спама, проверку адресов, дневные лимиты, автоматические отчёты и передачу тёплых ответов напрямую в ваш Telegram или CRM.
@@ -1654,7 +1659,7 @@
         </div>
 
         <div class="anim" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; --d:1;">
-          <h2>Собственная CRM и <span class="hl">автоматизация процессов</span></h2>
+          <h2>Своя CRM и <span class="hl">автоматизация</span></h2>
           <!-- ЦЕНА СВОЕЙ CRM И СИСТЕМ -->
           <div class="price-tag"><small>от</small> 150 000 ₽</div>
         </div>
@@ -1951,30 +1956,59 @@
         }
       });
 
-      /* 4. Отслеживание активного слайда */
+      /* 4. Отслеживание активного слайда (надёжно для любых экранов) */
       var chatStartedOnce = false;
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          var idx = slides.indexOf(entry.target);
-          current = idx;
-          slideCounter.textContent = 'FIG. ' + pad(idx + 1) + ' / ' + pad(total);
-          progressFill.style.width = ((idx + 1) / total * 100) + '%';
+      function setActiveSlide(idx) {
+        current = idx;
+        slideCounter.textContent = 'FIG. ' + pad(idx + 1) + ' / ' + pad(total);
+        progressFill.style.width = ((idx + 1) / total * 100) + '%';
+        railDots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+        tocBtns.forEach(function (b, i) { b.classList.toggle('active', i === idx); });
 
-          railDots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
-          tocBtns.forEach(function (b, i) { b.classList.toggle('active', i === idx); });
+        var target = slides[idx];
+        if (!target.classList.contains('go')) {
+          target.classList.add('go');
+        }
+        if (target.id === 's6' && !chatStartedOnce) {
+          chatStartedOnce = true;
+          runChatSimulation();
+        }
+      }
 
-          if (!entry.target.classList.contains('go')) {
-            entry.target.classList.add('go');
-          }
-          if (entry.target.id === 's6' && !chatStartedOnce) {
-            chatStartedOnce = true;
-            runChatSimulation();
-          }
+      function detectActiveSlide() {
+        var center = deck.scrollTop + deck.clientHeight / 2;
+        var best = 0;
+        var bestDist = Infinity;
+        slides.forEach(function (s, i) {
+          var mid = s.offsetTop + s.offsetHeight / 2;
+          var d = Math.abs(mid - center);
+          if (d < bestDist) { bestDist = d; best = i; }
         });
-      }, { root: deck, threshold: 0.45 });
+        setActiveSlide(best);
+      }
 
-      slides.forEach(function (s) { observer.observe(s); });
+      var scrollTick = false;
+      deck.addEventListener('scroll', function () {
+        if (scrollTick) return;
+        scrollTick = true;
+        requestAnimationFrame(function () {
+          detectActiveSlide();
+          scrollTick = false;
+        });
+      }, { passive: true });
+
+      if (location.hash) {
+        var hashTarget = document.getElementById(location.hash.slice(1));
+        var hashIdx = slides.indexOf(hashTarget);
+        if (hashIdx > -1) {
+          hashTarget.scrollIntoView({ behavior: 'auto' });
+          setActiveSlide(hashIdx);
+        } else {
+          setActiveSlide(0);
+        }
+      } else {
+        setActiveSlide(0);
+      }
 
       /* 5. Интерактив графика "Поток" на слайде 4 */
       var bars = Array.prototype.slice.call(document.querySelectorAll('.step-bar'));
